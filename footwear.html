@@ -1,0 +1,288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEPUP Footwear - Grand Opening</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #fff;
+}
+
+header {
+    background: #111;
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 28px;
+    color: #ff5e00;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #ff5e00;
+}
+
+.hero {
+    min-height: 600px;
+    background: linear-gradient(
+        rgba(0,0,0,.7),
+        rgba(0,0,0,.7)
+    ),
+    url("https://images.unsplash.com/photo-1495555961986-6d4c1ecb7be3?w=1600")
+    center/cover;
+
+    display: flex;
+    align-items: center;
+    padding: 50px 10%;
+    color: white;
+}
+
+.hero h3 {
+    color: #ff5e00;
+    letter-spacing: 5px;
+}
+
+.hero h1 {
+    font-size: 65px;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: #ff5e00;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+#countdown {
+    color: #ff5e00;
+    font-size: 28px;
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+.btn {
+    display: inline-block;
+    background: #ff5e00;
+    color: white;
+    padding: 15px 30px;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    color: black;
+}
+
+.collection {
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.collection h2 {
+    font-size: 35px;
+    margin-bottom: 35px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 25px;
+}
+
+.product {
+    background: #f5f5f5;
+    padding: 15px;
+    border-radius: 10px;
+    transition: .3s;
+}
+
+.product:hover {
+    transform: translateY(-10px);
+}
+
+.product img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.product h3 {
+    margin: 15px;
+}
+
+.product p {
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.about {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.about h2 {
+    font-size: 35px;
+    margin-bottom: 20px;
+}
+
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    line-height: 2;
+}
+
+@media(max-width:768px) {
+    header {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav a {
+        margin: 7px;
+        font-size: 13px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h2 class="logo">STEPUP</h2>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div>
+        <h3>GRAND OPENING</h3>
+
+        <h1>Step Into <span>Style!</span></h1>
+
+        <p>Discover your perfect pair. Walk with confidence!</p>
+
+        <h2>Opening Soon!</h2>
+
+        <div id="countdown"></div>
+
+        <a href="#collection" class="btn">
+            Explore Collection
+        </a>
+    </div>
+</section>
+
+<section class="collection" id="collection">
+
+    <h2>Our Collections</h2>
+
+    <div class="products">
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500">
+            <h3>Sports Shoes</h3>
+            <p>Comfort & Performance</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1543163521-1bf539c55dd2?w=500">
+            <h3>Fashion Shoes</h3>
+            <p>Style for Every Occasion</p>
+        </div>
+
+        <div class="product">
+            <img src="https://images.unsplash.com/photo-1549298916-b41d501d3772?w=500">
+            <h3>Sneakers</h3>
+            <p>Trendy Everyday Comfort</p>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>Welcome to STEPUP</h2>
+    <p>Your destination for stylish, affordable and comfortable footwear.</p>
+    <p>Walk Better. Look Better. Feel Better.</p>
+</section>
+
+<footer id="contact">
+    <h2>STEPUP FOOTWEAR</h2>
+    <p>Contact: +91 98765 43210</p>
+    <p>© 2026 STEPUP Footwear. All Rights Reserved.</p>
+</footer>
+
+<script>
+const openingDate = new Date("December 25, 2026 10:00:00").getTime();
+
+const timer = setInterval(function() {
+
+    const now = new Date().getTime();
+    const distance = openingDate - now;
+
+    if (distance <= 0) {
+        document.getElementById("countdown").innerHTML =
+        "🎉 WE ARE OPEN!";
+        clearInterval(timer);
+        return;
+    }
+
+    const days = Math.floor(distance / (1000*60*60*24));
+    const hours = Math.floor((distance / (1000*60*60)) % 24);
+    const minutes = Math.floor((distance / (1000*60)) % 60);
+    const seconds = Math.floor((distance / 1000) % 60);
+
+    document.getElementById("countdown").innerHTML =
+    days + " Days " + hours + " Hrs " +
+    minutes + " Min " + seconds + " Sec";
+
+}, 1000);
+</script>
+
+</body>
+</html>
